@@ -24,19 +24,28 @@ from typing import Dict, List, Tuple
 MOD_ID = "QuietMachines"
 MOD_NAME = "Quiet Machines"
 MOD_AUTHOR = "MaNaM"
-MOD_VERSION = "1.0.0"
-GAME_BUILD = "1.45.1.0"
+MOD_VERSION = "1.1.0"
+GAME_BUILD = "1.47.12.0"
 WEBSITE_URL = "https://github.com/Germi29/astroneer-quiet-machines"
 MOD_DESCRIPTION = (
     "Adds a native Pause Menu slider (Mods -> Quiet Machines) to control "
     "the volume of all base machines independently from other game SFX."
 )
 
-DEFAULT_INTEGRATOR_PAKS = [
-    Path(
-        r"C:\Users\casti\AppData\Roaming\r2modmanPlus-local\Astroneer\profiles\Default\shimloader\pak\999-AstroModIntegrator_P.pak"
-    ),
-]
+def _candidate_integrator_paks() -> List[Path]:
+    candidates: List[Path] = []
+    appdata = os.environ.get("APPDATA")
+    if appdata:
+        profiles_dir = Path(appdata) / "r2modmanPlus-local" / "Astroneer" / "profiles"
+        candidates.append(profiles_dir / "Default" / "shimloader" / "pak" / "999-AstroModIntegrator_P.pak")
+        if profiles_dir.is_dir():
+            candidates.extend(sorted(profiles_dir.glob("*/shimloader/pak/999-AstroModIntegrator_P.pak")))
+    candidates.append(
+        Path(
+            r"C:\Users\casti\AppData\Roaming\r2modmanPlus-local\Astroneer\profiles\Default\shimloader\pak\999-AstroModIntegrator_P.pak"
+        )
+    )
+    return candidates
 
 DST_PKG_DIR = f"/Game/Mods/{MOD_AUTHOR}/{MOD_ID}"
 DST_CFG_GAME = f"{DST_PKG_DIR}/QuietMachinesConfig"
@@ -432,7 +441,7 @@ def find_integrator_pak(explicit_path: str | None) -> Path:
         if not p.exists():
             raise FileNotFoundError(f"Integrator pak not found: {p}")
         return p
-    for c in DEFAULT_INTEGRATOR_PAKS:
+    for c in _candidate_integrator_paks():
         if c.exists():
             return c
     raise FileNotFoundError("Could not locate 999-AstroModIntegrator_P.pak.")

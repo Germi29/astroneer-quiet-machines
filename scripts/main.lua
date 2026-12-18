@@ -1,4 +1,4 @@
--- Quiet Machines for Astroneer (UE4SS Lua Controller v1.0.0)
+-- Quiet Machines for Astroneer (UE4SS Lua Controller v1.1.0)
 -- Low-overhead, event-driven Wwise OutputBusVolume controller for base machines.
 
 local MOD_TAG = "[QuietMachines] "
@@ -65,6 +65,7 @@ local MACHINE_PATTERNS = {
     "SedimentFilter",
     "ItemConverter",
     "Cauldrangea",
+    "Composter",
     -- Automation & Printing
     "AutoCrane",
     "CraneLarge",
@@ -99,11 +100,18 @@ local MACHINE_PATTERNS = {
     "Shelter_T2",
     "Shelter_T4",
     "GlitchShelter",
-    -- Megatech & Glitchwalkers machines
+    -- Megatech, Glitchwalkers & 10th Anniversary structures
     "BP_MS_Museum",
     "BP_MS_OrbitalPlatform",
     "BP_MS_Anchor",
+    "BP_MS_DLS_AnchorTube",
+    "BP_DLS_ControlPanel",
+    "BP_MS_Wreck",
+    "BP_MS_SpacePort",
+    "BP_MS_VehiclePort",
+    "BP_MS_X_XL_Platform",
     "BP_VendingMachine",
+    "BP_MS_Biodome",
     "BP_Biodome",
     "BP_MegaStructureDeconstructor",
     "GW_DCipher",
@@ -387,5 +395,5 @@ RegisterHook("/Script/Engine.PlayerController:ClientRestart", function(self, New
     StartLowOverheadLoop()
 end)
 
-Log(string.format("Loaded QuietMachines UE4SS controller v1.0.0 (volume=%.0f%%, muted=%s)",
+Log(string.format("Loaded QuietMachines UE4SS controller v1.1.0 (volume=%.0f%%, muted=%s)",
     sliderPercent, tostring(isMuted)))
